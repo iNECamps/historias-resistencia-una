@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historias de Resistencia UNA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Pantalla de Bienvenida -->
+    <div id="welcome-screen" class="screen active">
+        <div class="container">
+            <header class="welcome-header">
+                <h1>Historias de Resistencia UNA</h1>
+                <p class="welcome-subtitle">Un juego de cartas para crear historias de resistencia estudiantil</p>
+            </header>
+            
+            <div class="welcome-content">
+                <div class="game-context">
+                    <h2>Contexto del Juego</h2>
+                    <p>Los estudiantes de la sede Huergo de la UNA enfrentan recortes presupuestarios que amenazan la educación pública. Como artistas en formación, deben usar su creatividad y pasión para resistir y defender su universidad.</p>
+                    
+                    <div class="context-highlights">
+                        <div class="highlight-item">
+                            <span class="highlight-icon">🎨</span>
+                            <span>Personajes estudiantes con diferentes disciplinas artísticas</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">⭐</span>
+                            <span>Artistas argentinos como referentes e inspiración</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">🏛️</span>
+                            <span>Espacios reales de la sede Huergo</span>
+                        </div>
+                        <div class="highlight-item">
+                            <span class="highlight-icon">✊</span>
+                            <span>Acciones de resistencia creativa y pacífica</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <button id="start-game-btn" class="btn btn--primary btn--lg">Comenzar Juego</button>
+                <button id="show-rules-btn" class="btn btn--outline">Ver Reglas</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Selección de Modalidad -->
+    <div id="mode-screen" class="screen">
+        <div class="container">
+            <h2>Selecciona Modalidad de Juego</h2>
+            <div class="mode-grid">
+                <div class="mode-card" data-mode="individual">
+                    <h3>Individual</h3>
+                    <p>Crea tu propia historia de resistencia con un personaje único.</p>
+                    <ul>
+                        <li>1 Personaje</li>
+                        <li>1 Artista referente</li>
+                        <li>1 Espacio</li>
+                        <li>1 Conflicto</li>
+                        <li>2 Acciones de resistencia</li>
+                        <li>1 Objetivo</li>
+                    </ul>
+                </div>
+                
+                <div class="mode-card" data-mode="collaborative">
+                    <h3>Colaborativa</h3>
+                    <p>Construye una historia junto a otros jugadores.</p>
+                    <ul>
+                        <li>2-4 Personajes</li>
+                        <li>2 Artistas referentes</li>
+                        <li>2 Espacios</li>
+                        <li>1 Conflicto común</li>
+                        <li>3 Acciones coordinadas</li>
+                        <li>1 Objetivo compartido</li>
+                    </ul>
+                </div>
+                
+                <div class="mode-card" data-mode="branched">
+                    <h3>Ramificada</h3>
+                    <p>Historia que se desarrolla en múltiples direcciones.</p>
+                    <ul>
+                        <li>1 Personaje principal</li>
+                        <li>1 Artista inspirador</li>
+                        <li>3 Espacios diferentes</li>
+                        <li>2 Conflictos simultáneos</li>
+                        <li>4 Posibles acciones</li>
+                        <li>2 Objetivos alternativos</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <button id="back-to-welcome-btn" class="btn btn--outline">← Volver</button>
+        </div>
+    </div>
+
+    <!-- Pantalla de Configuración -->
+    <div id="config-screen" class="screen">
+        <div class="container">
+            <h2>Configuración del Juego</h2>
+            <div class="config-form">
+                <div class="form-group">
+                    <label class="form-label">Modalidad seleccionada</label>
+                    <div id="selected-mode" class="selected-mode-display"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="timer-enabled">¿Usar timer?</label>
+                    <input type="checkbox" id="timer-enabled" class="form-check">
+                </div>
+                
+                <div class="form-group timer-config" style="display: none;">
+                    <label class="form-label" for="timer-duration">Tiempo por fase (minutos)</label>
+                    <select id="timer-duration" class="form-control">
+                        <option value="5">5 minutos</option>
+                        <option value="10" selected>10 minutos</option>
+                        <option value="15">15 minutos</option>
+                        <option value="20">20 minutos</option>
+                    </select>
+                </div>
+                
+                <div class="config-actions">
+                    <button id="start-game-config-btn" class="btn btn--primary">Iniciar Juego</button>
+                    <button id="back-to-mode-btn" class="btn btn--outline">← Cambiar Modalidad</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla Principal del Juego -->
+    <div id="game-screen" class="screen">
+        <div class="game-header">
+            <div class="container">
+                <div class="game-header-content">
+                    <h2>Tu Historia de Resistencia</h2>
+                    <div class="game-controls">
+                        <div id="timer-display" class="timer hidden">
+                            <span id="timer-text">10:00</span>
+                        </div>
+                        <button id="show-cards-btn" class="btn btn--sm btn--outline">Ver Cartas</button>
+                        <button id="draw-resistance-btn" class="btn btn--sm btn--primary">Nueva Acción</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="game-layout">
+                <div class="cards-section">
+                    <h3>Tus Cartas</h3>
+                    <div id="player-cards" class="cards-grid"></div>
+                </div>
+                
+                <div class="story-section">
+                    <h3>Escribe tu Historia</h3>
+                    <textarea id="story-textarea" class="story-textarea" placeholder="Usando las cartas como guía, cuenta la historia de resistencia de tu personaje...
+
+Ejemplo:
+Alex, estudiante de Artes Visuales, admiraba profundamente la obra de Milo Lockett por su mensaje de arte accesible y popular. Cuando se enteró del recorte de becas en el Aula de Dibujo donde solía concentrarse junto al modelo vivo, decidió organizar un Mural Colectivo para visibilizar el conflicto..."></textarea>
+                    
+                    <div class="story-actions">
+                        <button id="save-story-btn" class="btn btn--primary">Guardar Historia</button>
+                        <button id="share-story-btn" class="btn btn--outline">Compartir</button>
+                        <button id="show-gallery-btn" class="btn btn--outline">Ver Galería</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Cartas -->
+    <div id="cards-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Detalles de las Cartas</h3>
+                <button id="close-cards-modal" class="modal-close">×</button>
+            </div>
+            <div id="cards-detail" class="modal-body"></div>
+        </div>
+        <div class="modal-overlay"></div>
+    </div>
+
+    <!-- Modal de Reglas -->
+    <div id="rules-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Reglas del Juego</h3>
+                <button id="close-rules-modal" class="modal-close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="rules-content">
+                    <h4>Objetivo</h4>
+                    <p>Crear una historia convincente de resistencia estudiantil usando las cartas como elementos narrativos.</p>
+                    
+                    <h4>Modalidades</h4>
+                    <ul>
+                        <li><strong>Individual:</strong> Historia personal de un estudiante</li>
+                        <li><strong>Colaborativa:</strong> Historia grupal con múltiples personajes</li>
+                        <li><strong>Ramificada:</strong> Historia con múltiples posibilidades y desarrollos</li>
+                    </ul>
+                    
+                    <h4>Categorías de Cartas</h4>
+                    <ul>
+                        <li><strong>Personajes:</strong> Estudiantes con diferentes disciplinas</li>
+                        <li><strong>Artistas:</strong> Referentes argentinos que inspiran</li>
+                        <li><strong>Espacios:</strong> Lugares de la sede Huergo</li>
+                        <li><strong>Conflictos:</strong> Problemas causados por los recortes</li>
+                        <li><strong>Acciones:</strong> Formas de resistencia creativa</li>
+                        <li><strong>Objetivos:</strong> Metas ideales para un día perfecto</li>
+                    </ul>
+                    
+                    <h4>Cómo Jugar</h4>
+                    <ol>
+                        <li>Recibe tus cartas iniciales según la modalidad</li>
+                        <li>Observa las características de cada carta</li>
+                        <li>Crea una narrativa que conecte todos los elementos</li>
+                        <li>Puedes solicitar cartas de acción adicionales</li>
+                        <li>Escribe tu historia en el área designada</li>
+                        <li>Guarda y comparte tu creación</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="modal-overlay"></div>
+    </div>
+
+    <!-- Pantalla de Galería -->
+    <div id="gallery-screen" class="screen">
+        <div class="container">
+            <div class="gallery-header">
+                <h2>Galería de Historias</h2>
+                <button id="back-to-game-btn" class="btn btn--outline">← Volver al Juego</button>
+            </div>
+            <div id="stories-gallery" class="stories-grid">
+                <div class="story-card sample-story">
+                    <h4>La Revolución del Color</h4>
+                    <p class="story-author">Por: Estudiante Anónimo</p>
+                    <p class="story-preview">Alex descubrió que el taller de grabado cerraría por falta de presupuesto. Inspirado por Milo Lockett, organizó un mural colectivo que transformó las paredes grises...</p>
+                    <div class="story-tags">
+                        <span class="tag tag-character">Alex</span>
+                        <span class="tag tag-artist">Milo Lockett</span>
+                        <span class="tag tag-action">Mural Colectivo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
